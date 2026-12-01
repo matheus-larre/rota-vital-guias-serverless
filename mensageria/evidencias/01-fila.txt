@@ -1,0 +1,41 @@
+$ docker run --rm -d --name elasticmq -p 9324:9324 softwaremill/elasticmq-native
+Unable to find image 'softwaremill/elasticmq-native:latest' locally
+latest: Pulling from softwaremill/elasticmq-native
+316d2745a982: Pulling fs layer
+2b439e726ad7: Pulling fs layer
+bb9b492570c3: Pulling fs layer
+d49a2dee86fb: Pulling fs layer
+6435ebd86477: Pulling fs layer
+048eb82d43f2: Pulling fs layer
+2b439e726ad7: Download complete
+048eb82d43f2: Download complete
+316d2745a982: Download complete
+bb9b492570c3: Download complete
+d49a2dee86fb: Download complete
+6435ebd86477: Download complete
+2b439e726ad7: Pull complete
+bb9b492570c3: Pull complete
+d49a2dee86fb: Pull complete
+048eb82d43f2: Pull complete
+316d2745a982: Pull complete
+6435ebd86477: Pull complete
+Digest: sha256:e4580ab9ad1bd5cd37b4ba04911bc5ccc8cd2d9ab4de56ece65acee71c24e05c
+Status: Downloaded newer image for softwaremill/elasticmq-native:latest
+e4ed96dbe79ccf9ad4178733a97dd9b92099c82e2d0a8e1409174b37ab208250
+
+$ docker ps --filter name=elasticmq
+CONTAINER ID   IMAGE                           COMMAND                  CREATED         STATUS                  PORTS                                         NAMES
+e4ed96dbe79c   softwaremill/elasticmq-native   "/sbin/tini -- /opt/…"   2 seconds ago   Up Less than a second   0.0.0.0:9324->9324/tcp, [::]:9324->9324/tcp   elasticmq
+
+$ aws sqs create-queue --queue-name guias --attributes VisibilityTimeout=15 --endpoint-url http://localhost:9324
+{
+    "QueueUrl": "http://localhost:9324/000000000000/guias"
+}
+
+$ aws sqs get-queue-attributes --queue-url http://localhost:9324/000000000000/guias --attribute-names VisibilityTimeout QueueArn --endpoint-url http://localhost:9324
+{
+    "Attributes": {
+        "VisibilityTimeout": "15",
+        "QueueArn": "arn:aws:sqs:elasticmq:000000000000:guias"
+    }
+}

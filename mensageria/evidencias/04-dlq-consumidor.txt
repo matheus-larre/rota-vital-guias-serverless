@@ -1,0 +1,51 @@
+19:25:23.455 2698 consumidor ouvindo a fila guias-com-dlq
+19:25:26.460 2698 guia G-R-001 H-Recife
+19:25:26.464 2698 guia G-R-002 H-Recife
+19:25:26.469 2698 guia G-R-003 H-Recife
+19:25:26.470 2698 guia G-R-004 H-Recife
+19:25:26.473 2698 guia G-R-005 H-Recife
+19:25:26.474 2698 guia G-R-006 H-Recife
+19:25:26.474 2698 guia G-R-007 H-Recife
+19:25:26.475 2698 guia G-R-008 H-Recife
+19:25:26.476 2698 guia G-R-009 H-Recife
+19:25:26.477 2698 guia G-R-010 H-Recife
+19:25:26.478 2698 guia G-R-011 H-Recife
+19:25:26.480 2698 guia G-R-012 H-Recife
+19:25:26.486 2698 guia G-R-013 H-Recife
+19:25:26.487 2698 guia G-R-014 H-Recife
+19:25:26.488 2698 guia G-R-015 H-Recife
+19:25:26.490 2698 guia G-R-016 H-Recife
+19:25:26.491 2698 guia G-R-017 H-Recife
+19:25:26.492 2698 guia G-R-018 H-Recife
+19:25:26.493 2698 guia G-R-019 H-Recife
+19:25:26.495 2698 guia G-R-020 H-Recife
+19:25:26.496 2698 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '1'}
+19:25:41.517 2698 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '2'}
+19:25:56.537 2698 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '3'}
+19:26:36.617 2698 consumidor encerrado
+Depois de 3 tentativas, a inválida foi para a DLQ:
+$ aws sqs get-queue-attributes --queue-url http://localhost:9324/000000000000/guias-dlq --attribute-names ApproximateNumberOfMessages --endpoint-url http://localhost:9324
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "1"
+    }
+}
+
+$ aws sqs receive-message --queue-url http://localhost:9324/000000000000/guias-dlq --attribute-names All --endpoint-url http://localhost:9324
+{
+    "Messages": [
+        {
+            "MessageId": "a933c339-5495-4df2-ae8d-236ef70eda5f",
+            "ReceiptHandle": "a933c339-5495-4df2-ae8d-236ef70eda5f#5e781e8e-63f3-445c-b665-f3d4667928e5",
+            "MD5OfBody": "d2ed8f80bc4357ba5765b4dd10db25eb",
+            "Body": "{\"hospital\": \"H-Recife\"}",
+            "Attributes": {
+                "DeadLetterQueueSourceArn": "arn:aws:sqs:elasticmq:000000000000:guias-com-dlq",
+                "ApproximateFirstReceiveTimestamp": "1796153126495",
+                "SentTimestamp": "1796153126491",
+                "SenderId": "127.0.0.1",
+                "ApproximateReceiveCount": "4"
+            }
+        }
+    ]
+}

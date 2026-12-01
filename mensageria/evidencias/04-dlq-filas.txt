@@ -1,0 +1,12 @@
+$ aws sqs create-queue --queue-name guias-dlq --endpoint-url http://localhost:9324
+{
+    "QueueUrl": "http://localhost:9324/000000000000/guias-dlq"
+}
+
+$ cat atributos-dlq.json
+{"VisibilityTimeout":"15","RedrivePolicy":"{\"deadLetterTargetArn\":\"arn:aws:sqs:elasticmq:000000000000:guias-dlq\",\"maxReceiveCount\":\"3\"}"}
+
+$ aws sqs create-queue --queue-name guias-com-dlq --attributes file:///tmp/atributos-dlq.json --endpoint-url http://localhost:9324
+{
+    "QueueUrl": "http://localhost:9324/000000000000/guias-com-dlq"
+}

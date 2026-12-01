@@ -1,0 +1,35 @@
+19:23:17.207 2503 consumidor ouvindo a fila guias
+19:23:20.207 2503 guia G-R-001 H-Recife
+19:23:20.210 2503 guia G-R-002 H-Recife
+19:23:20.217 2503 guia G-R-003 H-Recife
+19:23:20.218 2503 guia G-R-004 H-Recife
+19:23:20.220 2503 guia G-R-005 H-Recife
+19:23:20.221 2503 guia G-R-006 H-Recife
+19:23:20.222 2503 guia G-R-007 H-Recife
+19:23:20.223 2503 guia G-R-008 H-Recife
+19:23:20.224 2503 guia G-R-009 H-Recife
+19:23:20.225 2503 guia G-R-010 H-Recife
+19:23:20.226 2503 guia G-R-011 H-Recife
+19:23:20.227 2503 guia G-R-012 H-Recife
+19:23:20.228 2503 guia G-R-013 H-Recife
+19:23:20.231 2503 guia G-R-014 H-Recife
+19:23:20.231 2503 guia G-R-015 H-Recife
+19:23:20.232 2503 guia G-R-016 H-Recife
+19:23:20.234 2503 guia G-R-017 H-Recife
+19:23:20.235 2503 guia G-R-018 H-Recife
+19:23:20.236 2503 guia G-R-019 H-Recife
+19:23:20.237 2503 guia G-R-020 H-Recife
+19:23:20.238 2503 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '1'}
+19:23:35.257 2503 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '2'}
+19:23:50.277 2503 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '3'}
+19:24:05.297 2503 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '4'}
+19:24:20.317 2503 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '5'}
+19:24:30.337 2503 consumidor encerrado
+Fila depois do experimento (a inválida continua lá, esperando o visibility timeout):
+$ aws sqs get-queue-attributes --queue-url http://localhost:9324/000000000000/guias --endpoint-url http://localhost:9324 --attribute-names ApproximateNumberOfMessages ApproximateNumberOfMessagesNotVisible
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "1"
+    }
+}

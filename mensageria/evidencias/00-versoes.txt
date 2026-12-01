@@ -1,0 +1,11 @@
+$ docker --version
+Docker version 29.4.2, build 055a478
+
+$ aws --version
+aws-cli/2.42.1 Python/3.14.10 Linux/7.0.0-1020-azure exe/x86_64.ubuntu.26
+
+$ python --version
+Python 3.12.16
+
+$ python -c import boto3; print('boto3', boto3.__version__)
+boto3 1.44.17

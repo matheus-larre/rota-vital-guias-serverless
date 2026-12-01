@@ -1,0 +1,13 @@
+19:24:33.271 2565 consumidor ouvindo a fila guias
+19:24:36.275 2565 guia G-R-002 H-Recife
+19:24:36.279 2565 guia G-R-005 H-Recife
+19:24:36.287 2565 guia G-R-011 H-Recife
+19:24:36.288 2565 guia G-R-012 H-Recife
+19:24:36.291 2565 guia G-R-013 H-Recife
+19:24:36.292 2565 guia G-R-014 H-Recife
+19:24:36.296 2565 guia G-R-016 H-Recife
+19:24:36.299 2565 guia G-R-018 H-Recife
+19:24:36.302 2565 guia G-R-020 H-Recife
+19:24:51.327 2565 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '2'}
+19:25:21.367 2565 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '4'}
+19:25:21.367 2565 consumidor encerrado
