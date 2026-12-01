@@ -29,6 +29,15 @@ jobs:
       - name: Rodar os passos da atividade
         run: bash mensageria/scripts/experimentos.sh
 
+      - name: Mostrar as evidências no log
+        if: always()
+        run: |
+          for f in mensageria/evidencias/*.txt; do
+            echo "===== ARQUIVO: $(basename "$f")"
+            cat "$f"
+          done
+          echo "===== FIM"
+
       - uses: actions/upload-artifact@v4
         with:
           name: evidencias-mensageria
