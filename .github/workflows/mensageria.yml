@@ -1,0 +1,35 @@
+name: Mensageria (ElasticMQ)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mensageria/**"
+      - "!mensageria/evidencias/**"
+      - "!mensageria/README.md"
+      - ".github/workflows/mensageria.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  experimentos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dependências
+        run: pip install -r mensageria/requirements.txt
+
+      - name: Rodar os passos da atividade
+        run: bash mensageria/scripts/experimentos.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-mensageria
+          path: mensageria/evidencias/
